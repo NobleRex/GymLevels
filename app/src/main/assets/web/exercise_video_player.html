@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #030708;
+      color: #f5fffc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    #shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at top, rgba(0, 226, 167, 0.18), transparent 50%),
+        linear-gradient(180deg, #05100f 0%, #030708 72%);
+    }
+    #playerWrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #000;
+    }
+    #player {
+      position: absolute;
+      inset: 0;
+    }
+    #controls {
+      flex: 0 0 auto;
+      padding: 12px 14px 14px;
+      border-top: 1px solid rgba(0, 226, 167, 0.16);
+      background: rgba(3, 7, 8, 0.94);
+      backdrop-filter: blur(14px);
+    }
+    #title {
+      margin: 0 0 10px;
+      color: rgba(245, 255, 252, 0.84);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .buttonRow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      border: 1px solid rgba(0, 226, 167, 0.2);
+      border-radius: 14px;
+      padding: 10px 6px;
+      background: linear-gradient(180deg, rgba(18, 34, 33, 0.98), rgba(8, 16, 15, 0.98));
+      color: #f5fffc;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: #00e2a7;
+    }
+    #timeRow {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: rgba(120, 143, 139, 1);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    #centerHint {
+      color: rgba(245, 255, 252, 0.52);
+      text-align: center;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="shell">
+    <div id="playerWrap">
+      <div id="player"></div>
+    </div>
+    <div id="controls">
+      <div id="title">Exercise Video</div>
+      <div class="buttonRow">
+        <button id="backButton" type="button">-10s</button>
+        <button id="playButton" type="button">Play</button>
+        <button id="forwardButton" type="button">+10s</button>
+        <button id="formButton" type="button">Form Start</button>
+      </div>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <div id="timeRow">
+        <span id="currentTime">0:00</span>
+        <span id="centerHint">Scrub anywhere</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const videoId = params.get("videoId") || "";
+    const startSeconds = parseInt(params.get("start") || "0", 10) || 0;
+    const title = params.get("title") || "Exercise Video";
+    const seek = document.getElementById("seek");
+    const playButton = document.getElementById("playButton");
+    const currentTime = document.getElementById("currentTime");
+    const duration = document.getElementById("duration");
+    document.getElementById("title").textContent = title;
+
+    let player = null;
+    let dragging = false;
+    let ready = false;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("player", {
+        videoId: videoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          fs: 0,
+          start: startSeconds
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: syncPlayState
+        }
+      });
+    }
+
+    function onPlayerReady() {
+      ready = true;
+      syncProgress();
+      syncPlayState();
+      window.setInterval(syncProgress, 300);
+    }
+
+    function syncProgress() {
+      if (!ready || !player || typeof player.getCurrentTime !== "function") return;
+      const total = player.getDuration() || 0;
+      const current = player.getCurrentTime() || 0;
+      if (!dragging && total > 0) {
+        seek.value = String(Math.round((current / total) * 1000));
+      }
+      currentTime.textContent = formatTime(current);
+      duration.textContent = formatTime(total);
+    }
+
+    function syncPlayState() {
+      if (!player || typeof player.getPlayerState !== "function") return;
+      const state = player.getPlayerState();
+      playButton.textContent = state === YT.PlayerState.PLAYING ? "Pause" : "Play";
+    }
+
+    function togglePlayback() {
+      if (!player) return;
+      const state = player.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+      syncPlayState();
+    }
+
+    function jumpBy(offset) {
+      if (!player || typeof player.getCurrentTime !== "function") return;
+      const total = player.getDuration() || 0;
+      const next = Math.max(0, Math.min(total || Number.MAX_SAFE_INTEGER, (player.getCurrentTime() || 0) + offset));
+      player.seekTo(next, true);
+      syncProgress();
+    }
+
+    function seekToFormStart() {
+      if (!player) return;
+      player.seekTo(startSeconds, true);
+      syncProgress();
+    }
+
+    function seekFromSlider() {
+      if (!player || typeof player.getDuration !== "function") return;
+      const total = player.getDuration() || 0;
+      if (!total) return;
+      const next = (parseInt(seek.value || "0", 10) / 1000) * total;
+      player.seekTo(next, true);
+    }
+
+    function formatTime(value) {
+      const totalSeconds = Math.max(0, Math.floor(value || 0));
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      if (hours > 0) return hours + ":" + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+      return minutes + ":" + String(seconds).padStart(2, "0");
+    }
+
+    document.getElementById("backButton").addEventListener("click", function() {
+      jumpBy(-10);
+    });
+    document.getElementById("playButton").addEventListener("click", function() {
+      togglePlayback();
+    });
+    document.getElementById("forwardButton").addEventListener("click", function() {
+      jumpBy(10);
+    });
+    document.getElementById("formButton").addEventListener("click", function() {
+      seekToFormStart();
+    });
+    seek.addEventListener("input", function() {
+      dragging = true;
+      if (!player || typeof player.getDuration !== "function") return;
+      const total = player.getDuration() || 0;
+      const next = (parseInt(seek.value || "0", 10) / 1000) * total;
+      currentTime.textContent = formatTime(next);
+    });
+    seek.addEventListener("change", function() {
+      dragging = false;
+      seekFromSlider();
+    });
+    seek.addEventListener("pointerdown", function() {
+      dragging = true;
+    });
+    seek.addEventListener("pointerup", function() {
+      dragging = false;
+      seekFromSlider();
+    });
+  </script>
+</body>
+</html>

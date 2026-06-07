@@ -1,0 +1,314 @@
+{
+  "routineName": "Beginner Strength Week Expanded",
+  "videoRequirements": {
+    "preferredAspectRatio": "16:9",
+    "preferredLength": "10-30 sec",
+    "videoType": "direct YouTube links"
+  },
+  "muscleGroups": {
+    "Chest": [
+      {
+        "name": "Bench Press",
+        "sets": 3,
+        "reps": "6-10",
+        "cue": "Lock shoulder blades and keep a smooth bar path.",
+        "videoUrl": "https://www.youtube.com/watch?v=SCVCLChPQFY",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Incline Dumbbell Press",
+        "sets": 3,
+        "reps": "8-12",
+        "cue": "Press up and in while keeping ribs down.",
+        "videoUrl": "https://www.youtube.com/watch?v=6tW4LUaOxlE",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Push Up",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Keep body straight and elbows at 45 degrees.",
+        "videoUrl": "https://www.youtube.com/watch?v=6tW4LUaOxlE",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Chest Fly",
+        "sets": 3,
+        "reps": "10-15",
+        "cue": "Keep slight bend in elbows.",
+        "videoUrl": "https://www.youtube.com/watch?v=eGjt4lk6g34",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Cable Crossover",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Squeeze chest at center.",
+        "videoUrl": "https://www.youtube.com/watch?v=hhruLxo9yZU",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Decline Bench Press",
+        "sets": 3,
+        "reps": "8-10",
+        "cue": "Control the lowering phase.",
+        "videoUrl": "https://www.youtube.com/watch?v=0xRvl4Qv3ZY",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Dumbbell Pullover",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Stretch chest and lats.",
+        "videoUrl": "https://www.youtube.com/watch?v=CmgP3fDguaM",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Machine Chest Press",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Drive evenly through handles.",
+        "videoUrl": "https://www.youtube.com/watch?v=sqNwDkUU_Ps",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Incline Push Up",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Maintain straight posture.",
+        "videoUrl": "https://www.youtube.com/watch?v=Gvm5Q29UHbk",
+        "muscleGroup": "chest"
+      },
+      {
+        "name": "Pec Deck Fly",
+        "sets": 3,
+        "reps": "10-15",
+        "cue": "Pause briefly at contraction.",
+        "videoUrl": "https://www.youtube.com/watch?v=jiitI2ma3J4",
+        "muscleGroup": "chest"
+      }
+    ],
+
+    "Back": [
+      {
+        "name": "Lat Pulldown",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Pull elbows toward ribs.",
+        "videoUrl": "https://www.youtube.com/watch?v=6mKidNXXeQc",
+        "muscleGroup": "back"
+      },
+      {
+        "name": "Seated Row",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Squeeze shoulder blades.",
+        "videoUrl": "https://www.youtube.com/watch?v=UCXxvVItLoM",
+        "muscleGroup": "back"
+      },
+      {
+        "name": "Pull Up",
+        "sets": 3,
+        "reps": "6-10",
+        "cue": "Lead chest to the bar.",
+        "videoUrl": "https://www.youtube.com/watch?v=eGo4IYlbE5g",
+        "muscleGroup": "back"
+      },
+      {
+        "name": "Bent Over Row",
+        "sets": 3,
+        "reps": "8-10",
+        "cue": "Keep spine neutral.",
+        "videoUrl": "https://www.youtube.com/watch?v=6FZHJGzMFEc",
+        "muscleGroup": "back"
+      },
+      {
+        "name": "Deadlift",
+        "sets": 3,
+        "reps": "5-8",
+        "cue": "Keep bar close to body.",
+        "videoUrl": "https://www.youtube.com/watch?v=AweC3UaM14o",
+        "muscleGroup": "back"
+      }
+    ],
+
+    "Biceps": [
+      {
+        "name": "Barbell Curl",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Avoid swinging.",
+        "videoUrl": "https://www.youtube.com/watch?v=JnLFSFurrqQ",
+        "muscleGroup": "biceps"
+      },
+      {
+        "name": "Hammer Curl",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Keep thumbs upward.",
+        "videoUrl": "https://www.youtube.com/watch?v=P5sXHLmXmBM",
+        "muscleGroup": "biceps"
+      },
+      {
+        "name": "Preacher Curl",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Lower under control.",
+        "videoUrl": "https://www.youtube.com/watch?v=sxA__DoLsgo",
+        "muscleGroup": "biceps"
+      },
+      {
+        "name": "Cable Curl",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Keep tension constant.",
+        "videoUrl": "https://www.youtube.com/watch?v=xaMJYDzqTZg",
+        "muscleGroup": "biceps"
+      },
+    ],
+
+    "Triceps": [
+      {
+        "name": "Tricep Pushdown",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Keep elbows tucked.",
+        "videoUrl": "https://www.youtube.com/watch?v=LXkCrxn3caQ",
+        "muscleGroup": "triceps"
+      },
+      {
+        "name": "Skull Crusher",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Lower slowly.",
+        "videoUrl": "https://www.youtube.com/watch?v=l3rHYPtMUo8",
+        "muscleGroup": "triceps"
+      },
+      {
+        "name": "Overhead Tricep Extension",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Keep upper arms stable.",
+        "videoUrl": "https://www.youtube.com/watch?v=IdZ7HXnatko",
+        "muscleGroup": "triceps"
+      },
+    ],
+
+    "Legs": [
+      {
+        "name": "Goblet Squat",
+        "sets": 3,
+        "reps": "8-12",
+        "cue": "Drive through mid-foot.",
+        "videoUrl": "https://www.youtube.com/watch?v=meJSJEG_sT0",
+        "muscleGroup": "legs"
+      },
+      {
+        "name": "Romanian Deadlift",
+        "sets": 3,
+        "reps": "8-10",
+        "cue": "Push hips back.",
+        "videoUrl": "https://www.youtube.com/watch?v=5WxMW-Fu5KU",
+        "muscleGroup": "legs"
+      },
+      {
+        "name": "Leg Press",
+        "sets": 3,
+        "reps": "10-15",
+        "cue": "Don't lock knees hard.",
+        "videoUrl": "https://www.youtube.com/watch?v=q4W4_VJbKW0",
+        "muscleGroup": "legs"
+      },
+      {
+        "name": "Walking Lunge",
+        "sets": 3,
+        "reps": "10 each leg",
+        "cue": "Keep chest tall.",
+        "videoUrl": "https://www.youtube.com/watch?v=tQNktxPkSeE",
+        "muscleGroup": "legs"
+      },
+      {
+        "name": "Leg Curl",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Control the lowering phase.",
+        "videoUrl": "https://www.youtube.com/watch?v=Orxowest56U",
+        "muscleGroup": "legs"
+      }
+    ],
+    "Shoulders": [
+      {
+        "name": "Overhead Press",
+        "sets": 3,
+        "reps": "6-10",
+        "cue": "Brace core and press straight overhead.",
+        "videoUrl": "https://www.youtube.com/watch?v=cGnhixvC8uA",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Dumbbell Shoulder Press",
+        "sets": 3,
+        "reps": "8-12",
+        "cue": "Press evenly without arching lower back.",
+        "videoUrl": "https://www.youtube.com/watch?v=HzIiNhHhhtA",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Lateral Raise",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Lift elbows slightly higher than wrists.",
+        "videoUrl": "https://www.youtube.com/watch?v=XPPfnSEATJA",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Front Raise",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Raise arms to shoulder height only.",
+        "videoUrl": "https://www.youtube.com/watch?v=ugPIPY7j-GM",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Rear Delt Fly",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Keep slight bend in elbows.",
+        "videoUrl": "https://www.youtube.com/watch?v=nlkF7_2O_Lw",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Arnold Press",
+        "sets": 3,
+        "reps": "8-12",
+        "cue": "Rotate palms outward while pressing.",
+        "videoUrl": "https://www.youtube.com/watch?v=pQDrcNoDNVM",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Face Pull",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Pull rope toward forehead.",
+        "videoUrl": "https://www.youtube.com/watch?v=0Po47vvj9g4",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Machine Shoulder Press",
+        "sets": 3,
+        "reps": "10-12",
+        "cue": "Press smoothly without locking elbows.",
+        "videoUrl": "https://www.youtube.com/watch?v=GcY6TZxfS0k",
+        "muscleGroup": "shoulders"
+      },
+      {
+        "name": "Cable Lateral Raise",
+        "sets": 3,
+        "reps": "12-15",
+        "cue": "Maintain constant tension throughout.",
+        "videoUrl": "https://www.youtube.com/watch?v=Z5FA9aq3L6A",
+        "muscleGroup": "shoulders"
+      }
+    ]
+  }
+}
